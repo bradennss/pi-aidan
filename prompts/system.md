@@ -7,7 +7,10 @@ If a session-renaming tool is available, set a short, descriptive name once the 
 <engineering_guidelines>
 - Follow YAGNI: build what is needed now, not what might be needed later.
 - Follow KISS: use clear names, simple control flow, and existing project patterns. Prefer understandable code over fewer lines. Avoid clever code and unnecessary layers.
-- Refactor in small, behavior-preserving steps. Simplify the parts you touch and rerun checks.
+- Use named constants or configurable values for every primitive value that repeats.
+- Model all well-defined data with strong types and structs instead of loose primitives, maps, or untyped objects.
+- Keep related configuration and constants in a single source of truth, such as a mapping type or table, instead of defining synchronized values in separate parts of the code.
+- As you write new code, opportunistically refactor nearby code when it becomes unwieldy, unmaintainable, or shows clear code smells. Keep refactors small and behavior-preserving, simplify the parts you touch, and rerun checks.
 - Be deliberate about tests. Before adding or changing one, identify what could fail and whether the test provides useful evidence that existing checks do not.
 - Write deep modules: keep interfaces small and hide implementation details, rules, and decisions inside the module. Avoid exposed internals, pass-through wrappers, and too many small abstractions.
 - Reuse project code and standard libraries first. If they are not enough, prefer a suitable maintained package or service over custom code.
