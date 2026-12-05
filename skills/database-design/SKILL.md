@@ -15,7 +15,7 @@ Use `brainstorming` first when the product behavior, users, source of truth, dat
 
 Use `system-design-and-architecture` first when the work changes service boundaries, ownership of data between independently deployed systems, cross-store consistency, replication topology, regional placement, or another major architectural boundary. Resume this workflow after the architecture is approved.
 
-Use `project-stack` when the work requires choosing a database engine, managed service, ORM, migration tool, or operational platform. Do not select a new data store merely because it fits one query better than the established database.
+Do not select a new data store merely because it fits one query better than the established database.
 
 After the database design is approved, use `designing-and-planning-code` before changing schemas, migrations, application code, infrastructure, or tests.
 

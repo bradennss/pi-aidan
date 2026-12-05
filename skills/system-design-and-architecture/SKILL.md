@@ -57,7 +57,7 @@ For an existing system:
 
 For a greenfield system, establish the organizational environment, existing platforms, approved services, team skills, compliance constraints, and integration boundaries.
 
-Read official documentation for every technology, service, protocol, or platform whose behavior, compatibility, limits, or cost affects the design. Use `project-stack` when the work requires choosing concrete tools or infrastructure.
+Read official documentation for every technology, service, protocol, or platform whose behavior, compatibility, limits, or cost affects the design.
 
 ## Model the problem before choosing technology
 
