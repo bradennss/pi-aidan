@@ -1,6 +1,6 @@
 ---
 name: designing-databases
-description: Designs new databases and changes to existing database schemas, including data models, tables or collections, keys, relationships, constraints, indexes, transactions, concurrency, partitioning, retention, and safe migrations. Use when creating or materially changing persisted data structures, access patterns, integrity rules, or database lifecycle behavior. Do not use for a query-only optimization, routine migration implementation after the design is approved, or broad system architecture whose main decision is service or data-store boundaries.
+description: Designs new databases and changes to existing database schemas, including data models, tables or collections, keys, relationships, constraints, indexes, transactions, concurrency, partitioning, retention, and safe migrations. Use when creating or materially changing persisted data structures, access patterns, integrity rules, or database lifecycle behavior. Do not use for a query-only optimization, routine migration implementation after the design is established, or broad system architecture whose main decision is service or data-store boundaries.
 ---
 
 # Designing databases
@@ -11,21 +11,17 @@ Read [references/database-review.md](references/database-review.md) before final
 
 ## Work with other skills
 
-Use `brainstorming` first when product behavior, users, source of truth, data meaning, or success criteria remain unclear. Resume this workflow after the requirements are confirmed.
-
-Use `designing-system-architecture` first when the work changes service boundaries, ownership of data between independently deployed systems, cross-store consistency, replication topology, regional placement, or another major architectural boundary. Resume this workflow after the architecture is approved.
+Use `designing-system-architecture` when the work changes service boundaries, ownership of data between independently deployed systems, cross-store consistency, replication topology, regional placement, or another major architectural boundary.
 
 Use `designing-apis` when the data change supports a new or materially changed external contract. Complete whichever design owns a prerequisite decision first, keep the storage model separate from the consumer contract, and recheck the affected design when one changes constraints on the other.
 
-Apply `applying-technology-standards` when selecting a database, migration tool, database library, or operational tooling. Use `using-the-browser` when investigation or verification requires a browser-based database service or application flow.
-
-After all required architecture, API, and database designs are approved, use `designing-and-planning-code` before changing schemas, migrations, application code, infrastructure, or tests.
+Apply `applying-technology-standards` when selecting a database, migration tool, database library, or operational tooling. Use `using-the-browser` when investigation requires a browser-based database service or application flow.
 
 ## Confirm this skill is needed
 
 Use this workflow for a new database or a material change to persisted data structures, integrity rules, access patterns, transactions, lifecycle behavior, or migration safety.
 
-For a narrow query-performance problem with no intended schema or integrity change, inspect the query and its actual execution plan within `designing-and-planning-code` instead. Do not select a new data store merely because it fits one query better than the established database.
+Do not use this workflow for a narrow query-performance problem with no intended schema or integrity change. Inspect the query and its actual execution plan directly. Do not select a new data store merely because it fits one query better than the established database.
 
 ## Track substantial designs
 
@@ -41,7 +37,7 @@ Database design progress:
 - [ ] Design transactions and concurrent behavior
 - [ ] Design migration, validation, and rollback
 - [ ] Review security, lifecycle, and operations
-- [ ] Present the design for approval
+- [ ] Present the design
 ```
 
 ## Establish requirements
@@ -231,9 +227,4 @@ Present the design in this order, omitting sections that do not affect the decis
 
 Distinguish facts, estimates, assumptions, and recommendations. Include enough schema detail to make integrity and migration decisions reviewable, but do not turn the design into file-by-file implementation instructions.
 
-End with a short acceptance summary covering the chosen model, protected invariants, critical access paths, migration strategy, accepted trade-offs, and unresolved blockers. Ask the user to approve, revise, or reject the database design.
-
-<HARD-GATE>
-Do not create an implementation plan or change schemas, migrations, application code, infrastructure, or production data until the user approves the presented database design. Research, read-only inspection, validation-query design, diagrams, and requested database design documents are allowed before approval.
-
-After approval, ensure every other required specialist design is approved before using `designing-and-planning-code`. If API design or implementation planning reveals a material change to the data model, invariants, migration safety, transaction behavior, or operational design, return to this workflow and obtain approval for the revised database design. </HARD-GATE>
+End with a short summary covering the chosen model, protected invariants, critical access paths, migration strategy, trade-offs, and unresolved blockers.

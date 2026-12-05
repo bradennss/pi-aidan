@@ -11,21 +11,17 @@ Read [references/api-review.md](references/api-review.md) before finalizing the 
 
 ## Work with other skills
 
-Use `brainstorming` first when consumers, use cases, business behavior, scope, or success criteria remain unclear. Resume this workflow after the requirements are confirmed.
-
-Use `designing-system-architecture` first when the work changes service boundaries, data ownership, communication topology, deployment units, or major reliability and scaling decisions. Resume this workflow after the architecture is approved.
+Use `designing-system-architecture` when the work changes service boundaries, data ownership, communication topology, deployment units, or major reliability and scaling decisions.
 
 Use `designing-databases` when the API requires new or materially changed persisted data, invariants, access patterns, or migrations. Complete whichever design owns a prerequisite decision first, keep the consumer contract separate from the storage schema, and recheck the affected design when one changes constraints on the other.
 
-Apply `applying-technology-standards` when selecting API frameworks, contract formats, generators, authentication components, gateways, or other tooling. Use `using-the-browser` when investigation or verification requires browser behavior.
-
-After all required architecture, API, and database designs are approved, use `designing-and-planning-code` before changing specifications, generated code, handlers, clients, schemas, infrastructure, or tests.
+Apply `applying-technology-standards` when selecting API frameworks, contract formats, generators, authentication components, gateways, or other tooling. Use `using-the-browser` when investigation requires browser behavior.
 
 ## Confirm this skill is needed
 
 Use this workflow for a new external API or a contract change that affects consumers, including new resources, operations, message types, stream behavior, errors, authorization rules, limits, or compatibility guarantees.
 
-For a routine implementation that follows an approved contract, use `designing-and-planning-code` instead. For an internal function, class, or module interface, design it within the code-planning workflow.
+Do not use this workflow for a routine implementation that follows an established contract or for an internal function, class, or module interface.
 
 ## Track substantial designs
 
@@ -42,7 +38,7 @@ API design progress:
 - [ ] Define compatibility and lifecycle rules
 - [ ] Produce contract artifacts and examples
 - [ ] Review the complete consumer experience
-- [ ] Present the design for approval
+- [ ] Present the design
 ```
 
 ## Establish requirements
@@ -276,9 +272,4 @@ Present the design in this order, omitting sections that do not affect the API:
 
 Provide concise OpenAPI, AsyncAPI, schema, HTTP, or message examples when they remove ambiguity. Do not turn the design into handler code or a file-by-file implementation plan.
 
-End with an acceptance summary covering the chosen protocols, contract boundaries, delivery and consistency guarantees, security model, compatibility policy, accepted trade-offs, and unresolved blockers. Ask the user to approve, revise, or reject the API design.
-
-<HARD-GATE>
-Do not create an implementation plan or change specifications, generated code, application code, schemas, infrastructure, or tests until the user approves the presented API design. Research, read-only inspection, diagrams, example contracts, and API-design documents requested by the user are allowed before approval.
-
-After approval, ensure every other required specialist design is approved before using `designing-and-planning-code`. If database design or implementation planning reveals a material change to protocol choice, consumer-visible behavior, security, delivery guarantees, limits, or compatibility, return to this workflow and obtain approval for the revised API design. </HARD-GATE>
+End with a summary covering the chosen protocols, contract boundaries, delivery and consistency guarantees, security model, compatibility policy, trade-offs, and unresolved blockers.
