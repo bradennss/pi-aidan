@@ -13,7 +13,7 @@ Use this workflow after the approved implementation from `designing-and-planning
 
 Use `using-the-browser` when a frontend, browser flow, JavaScript-rendered application, or browser-only behavior needs verification. Apply `applying-technology-standards` only if fixing a finding requires a technology choice.
 
-Do not delegate review or verification unless the user explicitly authorizes subagents.
+Use `orchestrating-large-work` when its trigger gate passes. Delegation is permitted when the user authorizes it or that applicable project skill supplies standing authorization. Long-running focused checks and fresh review may run in bounded children, but the parent retains final real-boundary judgment, complete diff review, required project-check evidence, and completion authority.
 
 ## Establish the verification scope
 

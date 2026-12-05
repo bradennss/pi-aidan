@@ -15,6 +15,8 @@ Treat approved architecture, API, and database designs as constraints. Do not re
 
 Use `designing-system-architecture`, `designing-apis`, or `designing-databases` before this workflow when the request still needs one of those decisions. Apply `applying-technology-standards` when selecting or changing technology. Use `using-the-browser` when investigation or verification requires a real browser.
 
+Use `orchestrating-large-work` when its trigger gate passes. Authorized read-only scouts may support codebase investigation, but the parent owns the implementation design and approval request. Mutation-capable workers start only after the user approves that design.
+
 Do not repeat a completed workflow when the current conversation already contains a clear, approved result.
 
 ## Confirm this skill is needed
@@ -72,4 +74,4 @@ A general request to implement the feature is not approval of a design the user 
 
 ## Implement after approval
 
-After approval, implement the design completely and run the planned checks. If implementation reveals a material code-level change within the approved upstream designs, stop, update the implementation design, and ask for approval again. If it requires a material change to product intent, architecture, an external API, or persisted data, return to the owning skill before revising the implementation design. Handle minor details that stay within the approved design without interrupting the user.
+After approval, implement the design completely and run the planned checks. When `orchestrating-large-work` applies, route approved seams through that workflow while keeping integration and acceptance in the parent. If implementation reveals a material code-level change within the approved upstream designs, stop, update the implementation design, and ask for approval again. If it requires a material change to product intent, architecture, an external API, or persisted data, return to the owning skill before revising the implementation design. Handle minor details that stay within the approved design without interrupting the user.
