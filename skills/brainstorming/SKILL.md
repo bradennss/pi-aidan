@@ -13,12 +13,12 @@ Use this skill only to clarify intent and requirements. Do not choose an archite
 
 When another skill invokes brainstorming, return to that workflow after the user confirms the requirements. Otherwise, choose the next workflow from the confirmed scope:
 
-- use `system-design-and-architecture` for major boundaries or cross-cutting architecture decisions
-- use `api-design` for new or materially changed external contracts
-- use `database-design` for new or materially changed persisted models
+- use `designing-system-architecture` for major boundaries or cross-cutting architecture decisions
+- use `designing-apis` for new or materially changed external contracts
+- use `designing-databases` for new or materially changed persisted models
 - use `designing-and-planning-code` for routine features, fixes, and local refactors
 
-Apply `technology-standards` in whichever design or implementation workflow selects technology. Use `using-the-browser` when clarification requires rendered pages or browser interaction.
+Apply `applying-technology-standards` in whichever design or implementation workflow selects technology. Use `using-the-browser` when clarification requires rendered pages or browser interaction.
 
 ## Clarify the request
 

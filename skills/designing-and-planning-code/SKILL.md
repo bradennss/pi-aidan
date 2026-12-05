@@ -13,7 +13,7 @@ Use `brainstorming` first when product behavior, purpose, scope, or success crit
 
 Treat approved architecture, API, and database designs as constraints. Do not redesign them during code planning. If investigation reveals that implementation requires a material change to an approved boundary, external contract, persisted model, migration strategy, or quality guarantee, return to the owning design skill and obtain approval for the change.
 
-Use `system-design-and-architecture`, `api-design`, or `database-design` before this workflow when the request still needs one of those decisions. Apply `technology-standards` when selecting or changing technology. Use `using-the-browser` when investigation or verification requires a real browser.
+Use `designing-system-architecture`, `designing-apis`, or `designing-databases` before this workflow when the request still needs one of those decisions. Apply `applying-technology-standards` when selecting or changing technology. Use `using-the-browser` when investigation or verification requires a real browser.
 
 Do not repeat a completed workflow when the current conversation already contains a clear, approved result.
 
@@ -45,7 +45,7 @@ Apply all current project and Aidan engineering instructions. In particular:
 - Use strong types and one source of truth for related rules and configuration.
 - Keep interfaces small and implementation details inside deep modules.
 - Preserve established conventions and approved upstream designs unless they conflict with an explicit requirement.
-- Apply `technology-standards` only where the project and user leave a technology choice open.
+- Apply `applying-technology-standards` only where the project and user leave a technology choice open.
 - Include small, behavior-preserving cleanup only where touched code has a clear maintenance problem.
 - Choose tests based on realistic failure risks and evidence they add.
 - Account for compatibility, data migration, error handling, security, operations, and rollback when the change makes them relevant.

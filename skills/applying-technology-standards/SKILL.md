@@ -1,15 +1,15 @@
 ---
-name: technology-standards
+name: applying-technology-standards
 description: Applies Aidan's preferred technology stack and tooling defaults. Use whenever selecting, recommending, evaluating, adding, replacing, or configuring languages, frameworks, libraries, databases, caches, messaging, API tooling, builds, tests, task runners, CI/CD, infrastructure, observability, dependency updates, or release tooling during brainstorming, design, planning, scaffolding, and implementation.
 ---
 
-# Technology standards
+# Applying technology standards
 
 Apply Aidan's default technology choices when a task leaves a choice open. This skill supports other workflows; it does not replace their investigation, design, approval, or verification steps.
 
 ## Work with other skills
 
-Use these standards during `brainstorming`, `system-design-and-architecture`, `api-design`, `database-design`, and `designing-and-planning-code` whenever the workflow selects, evaluates, adds, replaces, or configures technology.
+Use these standards during `brainstorming`, `designing-system-architecture`, `designing-apis`, `designing-databases`, and `designing-and-planning-code` whenever the workflow selects, evaluates, adds, replaces, or configures technology.
 
 Keep the owning workflow responsible for requirements, trade-offs, compatibility, official documentation, approval gates, implementation, and verification. Use `using-the-browser` when official documentation or a service console requires browser interaction.
 

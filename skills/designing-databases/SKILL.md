@@ -1,9 +1,9 @@
 ---
-name: database-design
+name: designing-databases
 description: Designs new databases and changes to existing database schemas, including data models, tables or collections, keys, relationships, constraints, indexes, transactions, concurrency, partitioning, retention, and safe migrations. Use when creating or materially changing persisted data structures, access patterns, integrity rules, or database lifecycle behavior. Do not use for a query-only optimization, routine migration implementation after the design is approved, or broad system architecture whose main decision is service or data-store boundaries.
 ---
 
-# Database design
+# Designing databases
 
 Design the smallest database model that preserves the required meaning of the data and supports the real workload. Make invariants explicit, ground physical design in access patterns, and plan changes so data remains correct throughout deployment and recovery.
 
@@ -13,11 +13,11 @@ Read [references/database-review.md](references/database-review.md) before final
 
 Use `brainstorming` first when product behavior, users, source of truth, data meaning, or success criteria remain unclear. Resume this workflow after the requirements are confirmed.
 
-Use `system-design-and-architecture` first when the work changes service boundaries, ownership of data between independently deployed systems, cross-store consistency, replication topology, regional placement, or another major architectural boundary. Resume this workflow after the architecture is approved.
+Use `designing-system-architecture` first when the work changes service boundaries, ownership of data between independently deployed systems, cross-store consistency, replication topology, regional placement, or another major architectural boundary. Resume this workflow after the architecture is approved.
 
-Use `api-design` when the data change supports a new or materially changed external contract. Complete whichever design owns a prerequisite decision first, keep the storage model separate from the consumer contract, and recheck the affected design when one changes constraints on the other.
+Use `designing-apis` when the data change supports a new or materially changed external contract. Complete whichever design owns a prerequisite decision first, keep the storage model separate from the consumer contract, and recheck the affected design when one changes constraints on the other.
 
-Apply `technology-standards` when selecting a database, migration tool, database library, or operational tooling. Use `using-the-browser` when investigation or verification requires a browser-based database service or application flow.
+Apply `applying-technology-standards` when selecting a database, migration tool, database library, or operational tooling. Use `using-the-browser` when investigation or verification requires a browser-based database service or application flow.
 
 After all required architecture, API, and database designs are approved, use `designing-and-planning-code` before changing schemas, migrations, application code, infrastructure, or tests.
 
@@ -234,6 +234,6 @@ Distinguish facts, estimates, assumptions, and recommendations. Include enough s
 End with a short acceptance summary covering the chosen model, protected invariants, critical access paths, migration strategy, accepted trade-offs, and unresolved blockers. Ask the user to approve, revise, or reject the database design.
 
 <HARD-GATE>
-Do not create an implementation plan or change schemas, migrations, application code, infrastructure, or production data until the user approves the presented database design. Research, read-only inspection, validation-query design, diagrams, and requested database-design documents are allowed before approval.
+Do not create an implementation plan or change schemas, migrations, application code, infrastructure, or production data until the user approves the presented database design. Research, read-only inspection, validation-query design, diagrams, and requested database design documents are allowed before approval.
 
 After approval, ensure every other required specialist design is approved before using `designing-and-planning-code`. If API design or implementation planning reveals a material change to the data model, invariants, migration safety, transaction behavior, or operational design, return to this workflow and obtain approval for the revised database design. </HARD-GATE>

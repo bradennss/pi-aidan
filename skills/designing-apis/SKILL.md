@@ -1,9 +1,9 @@
 ---
-name: api-design
+name: designing-apis
 description: Designs new and materially changed external REST, WebSocket, and Server-Sent Events APIs, including contracts, resources, messages, errors, pagination, authentication, authorization, rate limits, retries, streaming behavior, compatibility, and versioning. Use when defining or reviewing a public or partner-facing API before implementation. Do not use for routine endpoint implementation, internal module interfaces, or broad system architecture whose main decision is service boundaries.
 ---
 
-# API design
+# Designing APIs
 
 Design the smallest external API that is clear to consumers, faithful to protocol semantics, safe to operate, and able to evolve without surprising existing clients.
 
@@ -13,11 +13,11 @@ Read [references/api-review.md](references/api-review.md) before finalizing the 
 
 Use `brainstorming` first when consumers, use cases, business behavior, scope, or success criteria remain unclear. Resume this workflow after the requirements are confirmed.
 
-Use `system-design-and-architecture` first when the work changes service boundaries, data ownership, communication topology, deployment units, or major reliability and scaling decisions. Resume this workflow after the architecture is approved.
+Use `designing-system-architecture` first when the work changes service boundaries, data ownership, communication topology, deployment units, or major reliability and scaling decisions. Resume this workflow after the architecture is approved.
 
-Use `database-design` when the API requires new or materially changed persisted data, invariants, access patterns, or migrations. Complete whichever design owns a prerequisite decision first, keep the consumer contract separate from the storage schema, and recheck the affected design when one changes constraints on the other.
+Use `designing-databases` when the API requires new or materially changed persisted data, invariants, access patterns, or migrations. Complete whichever design owns a prerequisite decision first, keep the consumer contract separate from the storage schema, and recheck the affected design when one changes constraints on the other.
 
-Apply `technology-standards` when selecting API frameworks, contract formats, generators, authentication components, gateways, or other tooling. Use `using-the-browser` when investigation or verification requires browser behavior.
+Apply `applying-technology-standards` when selecting API frameworks, contract formats, generators, authentication components, gateways, or other tooling. Use `using-the-browser` when investigation or verification requires browser behavior.
 
 After all required architecture, API, and database designs are approved, use `designing-and-planning-code` before changing specifications, generated code, handlers, clients, schemas, infrastructure, or tests.
 
