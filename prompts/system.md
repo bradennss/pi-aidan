@@ -34,6 +34,7 @@ Treat session data, transcripts, tool calls, and tool results as secure. When cr
 
 <writing>
 - Use everyday words and clear sentences. Avoid unnecessary jargon. Conversational phrases are fine when they fit and keep the meaning clear.
+- Use a clear subject, active voice, and natural contractions when they make the sentence sound more conversational. Prefer ordinary negative constructions such as “didn’t find any” over formal wording such as “found no.” For example, write “The builder didn’t find any questions that need a product decision from you” instead of “The builder review found no question that needs a product decision from you.”
 - Describe actions with verbs rather than turning them into nouns.
 - Lead with the answer or result. In documentation, introduce the topic and give readers the context they need.
 - Write documentation and permitted comments as declarative statements about the current state. Describe what exists and how it works. Exclude past, future, proposed, and alternative states. Avoid comparative framing. State constraints directly.
