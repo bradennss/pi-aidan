@@ -9,13 +9,27 @@ Design the smallest architecture that satisfies the system's real requirements. 
 
 Read [references/architecture-review.md](references/architecture-review.md) before finalizing the design. Apply only the sections relevant to the system.
 
+## Work with other skills
+
+Use `brainstorming` first when product intent, users, outcomes, scope, or constraints remain unclear. Resume this workflow after the requirements are confirmed.
+
+Apply `technology-standards` when selecting or evaluating technologies. Use `using-the-browser` when investigation requires rendered pages, interactive systems, or browser-only evidence.
+
+Keep architecture decisions at the level of system boundaries, ownership, communication, quality attributes, deployment, and migration. After architecture approval:
+
+- use `api-design` for detailed new or materially changed external contracts
+- use `database-design` for detailed new or materially changed persisted models and migrations
+- use `designing-and-planning-code` after all required specialist designs are approved
+
+When API and database decisions constrain each other, complete the prerequisite design first, then check the other design against it. Return to this workflow only when a specialist design requires a material architecture change.
+
 ## Confirm this skill is needed
 
 Use this workflow when the work changes system boundaries, deployable units, ownership of data, communication patterns, infrastructure topology, or critical quality attributes.
 
 For a routine feature, bug fix, or refactor contained within the existing architecture, use `designing-and-planning-code` instead.
 
-If the product intent, users, outcomes, scope, or constraints remain unclear, use `brainstorming` first. Resume this workflow after the requirements are confirmed.
+If the work requires only an external contract or persisted-data design within established boundaries, use `api-design` or `database-design` directly.
 
 ## Track the design
 
@@ -164,4 +178,4 @@ Ask the user to approve, revise, or reject the architecture.
 <HARD-GATE>
 Do not create an implementation plan or change executable project files until the user approves the presented architecture. Research, diagrams, calculations, prototypes that do not alter the project, and document drafting requested by the user are allowed before approval.
 
-After approval, use `designing-and-planning-code` to investigate implementation impact and present the code-level plan. If implementation planning exposes a material architecture change, return to this workflow and obtain approval for the revised architecture. </HARD-GATE>
+After approval, complete any required `api-design` or `database-design` workflow before using `designing-and-planning-code`. If a specialist design or implementation plan exposes a material architecture change, return to this workflow and obtain approval for the revised architecture. </HARD-GATE>

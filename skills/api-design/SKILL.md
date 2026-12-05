@@ -9,17 +9,17 @@ Design the smallest external API that is clear to consumers, faithful to protoco
 
 Read [references/api-review.md](references/api-review.md) before finalizing the design. Apply only the sections relevant to the API and chosen protocols.
 
-## Coordinate with other skills
+## Work with other skills
 
-Use `brainstorming` first when the consumers, use cases, business behavior, scope, or success criteria remain unclear.
+Use `brainstorming` first when consumers, use cases, business behavior, scope, or success criteria remain unclear. Resume this workflow after the requirements are confirmed.
 
 Use `system-design-and-architecture` first when the work changes service boundaries, data ownership, communication topology, deployment units, or major reliability and scaling decisions. Resume this workflow after the architecture is approved.
 
-Use `database-design` when the API requires new or materially changed persisted data, invariants, access patterns, or migrations. Keep the external contract separate from the storage schema.
+Use `database-design` when the API requires new or materially changed persisted data, invariants, access patterns, or migrations. Complete whichever design owns a prerequisite decision first, keep the consumer contract separate from the storage schema, and recheck the affected design when one changes constraints on the other.
 
-Apply `technology-standards` when selecting API frameworks, contract formats, generators, authentication components, gateways, or other tooling. Preserve established project conventions unless the user requests a change.
+Apply `technology-standards` when selecting API frameworks, contract formats, generators, authentication components, gateways, or other tooling. Use `using-the-browser` when investigation or verification requires browser behavior.
 
-After the API design is approved, use `designing-and-planning-code` before changing specifications, generated code, handlers, clients, schemas, infrastructure, or tests.
+After all required architecture, API, and database designs are approved, use `designing-and-planning-code` before changing specifications, generated code, handlers, clients, schemas, infrastructure, or tests.
 
 ## Confirm this skill is needed
 
@@ -281,4 +281,4 @@ End with an acceptance summary covering the chosen protocols, contract boundarie
 <HARD-GATE>
 Do not create an implementation plan or change specifications, generated code, application code, schemas, infrastructure, or tests until the user approves the presented API design. Research, read-only inspection, diagrams, example contracts, and API-design documents requested by the user are allowed before approval.
 
-After approval, use `designing-and-planning-code` to investigate implementation impact and present the code-level plan. If implementation planning reveals a material change to protocol choice, consumer-visible behavior, security, delivery guarantees, limits, or compatibility, return to this workflow and obtain approval for the revised API design. </HARD-GATE>
+After approval, ensure every other required specialist design is approved before using `designing-and-planning-code`. If database design or implementation planning reveals a material change to protocol choice, consumer-visible behavior, security, delivery guarantees, limits, or compatibility, return to this workflow and obtain approval for the revised API design. </HARD-GATE>

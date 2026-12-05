@@ -7,11 +7,21 @@ description: Designs and plans every code change before implementation. Use when
 
 Create an implementation design grounded in the actual codebase, present it briefly, and get the user's approval before changing code.
 
-## Confirm the intent
+## Work with other skills
 
-If the request is vague or leaves product behavior, purpose, scope, or success criteria unsettled, use the `brainstorming` skill first. Resume this workflow after the user confirms the requirements.
+Use `brainstorming` first when product behavior, purpose, scope, or success criteria remain unclear. Resume this workflow after the user confirms the requirements.
 
-Do not repeat brainstorming when the current conversation already contains clear, confirmed requirements.
+Treat approved architecture, API, and database designs as constraints. Do not redesign them during code planning. If investigation reveals that implementation requires a material change to an approved boundary, external contract, persisted model, migration strategy, or quality guarantee, return to the owning design skill and obtain approval for the change.
+
+Use `system-design-and-architecture`, `api-design`, or `database-design` before this workflow when the request still needs one of those decisions. Apply `technology-standards` when selecting or changing technology. Use `using-the-browser` when investigation or verification requires a real browser.
+
+Do not repeat a completed workflow when the current conversation already contains a clear, approved result.
+
+## Confirm this skill is needed
+
+Use this workflow for code changes that fit within the current or approved architecture, external contracts, and persisted data design.
+
+If the request is vague, use `brainstorming` as described above. If the work still requires a material architecture, API, or database decision, use the corresponding design skill before continuing.
 
 ## Investigate the codebase
 
@@ -34,7 +44,8 @@ Apply all current project and Aidan engineering instructions. In particular:
 - Reuse project code and standard libraries before adding dependencies or abstractions.
 - Use strong types and one source of truth for related rules and configuration.
 - Keep interfaces small and implementation details inside deep modules.
-- Preserve established conventions unless they conflict with an explicit requirement.
+- Preserve established conventions and approved upstream designs unless they conflict with an explicit requirement.
+- Apply `technology-standards` only where the project and user leave a technology choice open.
 - Include small, behavior-preserving cleanup only where touched code has a clear maintenance problem.
 - Choose tests based on realistic failure risks and evidence they add.
 - Account for compatibility, data migration, error handling, security, operations, and rollback when the change makes them relevant.
@@ -61,4 +72,4 @@ A general request to implement the feature is not approval of a design the user 
 
 ## Implement after approval
 
-After approval, implement the design completely and run the planned checks. If investigation during implementation reveals a material change to scope, architecture, interfaces, dependencies, persisted data, security, or user-visible behavior, stop, update the design summary, and ask for approval again. Handle minor details that stay within the approved design without interrupting the user.
+After approval, implement the design completely and run the planned checks. If implementation reveals a material code-level change within the approved upstream designs, stop, update the implementation design, and ask for approval again. If it requires a material change to product intent, architecture, an external API, or persisted data, return to the owning skill before revising the implementation design. Handle minor details that stay within the approved design without interrupting the user.

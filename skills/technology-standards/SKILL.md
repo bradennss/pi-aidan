@@ -5,6 +5,14 @@ description: Applies Aidan's preferred technology stack and tooling defaults. Us
 
 # Technology standards
 
+Apply Aidan's default technology choices when a task leaves a choice open. This skill supports other workflows; it does not replace their investigation, design, approval, or verification steps.
+
+## Work with other skills
+
+Use these standards during `brainstorming`, `system-design-and-architecture`, `api-design`, `database-design`, and `designing-and-planning-code` whenever the workflow selects, evaluates, adds, replaces, or configures technology.
+
+Keep the owning workflow responsible for requirements, trade-offs, compatibility, official documentation, approval gates, implementation, and verification. Use `using-the-browser` when official documentation or a service console requires browser interaction.
+
 ## Apply the defaults
 
 Use this order of precedence for technology decisions:
@@ -13,7 +21,7 @@ Use this order of precedence for technology decisions:
 2. Preserve an existing project's established choices unless the user requests a migration.
 3. Use the defaults in this skill when the choice is open.
 
-Add a technology only when the task needs it. Do not introduce infrastructure, services, packages, or release processes merely to match the preferred stack.
+Add a technology only when the task needs it. Do not introduce infrastructure, services, packages, or release processes merely to match the preferred stack. Before choosing or using a technology, verify the relevant version, installation, supported APIs, runtime compatibility, and limits in its official documentation.
 
 ## Data and messaging
 

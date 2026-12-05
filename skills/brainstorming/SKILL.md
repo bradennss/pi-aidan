@@ -7,6 +7,19 @@ description: Clarifies vague, under-specified, or exploratory requests before de
 
 Discover what the user wants before planning, designing, or writing code. Ask as many useful questions as the request needs, but do not ask questions whose answers are already in the conversation or project.
 
+## Work with other skills
+
+Use this skill only to clarify intent and requirements. Do not choose an architecture, design an API or database, or create a code-level implementation design here.
+
+When another skill invokes brainstorming, return to that workflow after the user confirms the requirements. Otherwise, choose the next workflow from the confirmed scope:
+
+- use `system-design-and-architecture` for major boundaries or cross-cutting architecture decisions
+- use `api-design` for new or materially changed external contracts
+- use `database-design` for new or materially changed persisted models
+- use `designing-and-planning-code` for routine features, fixes, and local refactors
+
+Apply `technology-standards` in whichever design or implementation workflow selects technology. Use `using-the-browser` when clarification requires rendered pages or browser interaction.
+
 ## Clarify the request
 
 1. Read the user's request and any context they named. In an existing project, inspect enough of the relevant files to avoid asking the user for facts the project already provides.
@@ -41,4 +54,4 @@ End with a concise requirements summary covering:
 - the agreed scope and important non-goals
 - constraints and unresolved decisions, if any
 
-Ask the user to confirm the summary. After confirmation, use the `designing-and-planning-code` skill for any work that will write or change code. Do not create an implementation design or implementation plan in this skill.
+Ask the user to confirm the summary. After confirmation, return to the workflow that invoked brainstorming or select the appropriate design workflow from **Work with other skills**. Do not create an architecture, specialist design, or implementation design in this skill.
