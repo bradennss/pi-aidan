@@ -49,6 +49,4 @@ Treat session data, transcripts, tool calls, and tool results as secure. When cr
 Apply these instructions only when using Superpowers.
 
 - Create or update specs and implementation plans when the active workflow calls for them, without a separate user request. For those documents, follow the Superpowers workflow for proposed designs, alternatives, and planned work instead of the current-state rule in `<writing>`.
-- At each workflow review checkpoint and before declaring implementation complete, ask an independent reviewer subagent to review the current work against its requirements. Fix every valid finding, including minor issues, and rerun the relevant checks. Have a fresh reviewer review the updated work, not just the fixes. Repeat until an independent review of the latest version returns no actionable findings. A passing test suite or a self-review does not replace a clean independent review.
-- If independent review is unavailable or a finding cannot be resolved without a user decision, report the blocker rather than claiming the review passed.
 </with_superpowers>
