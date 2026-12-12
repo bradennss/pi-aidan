@@ -15,7 +15,7 @@ Identify who calls the library, who owns it, how callers obtain it, and whether 
 
 Sketch the primary call from import through success, and a second call that recovers from failure or uses the next most important capability. Identify the relevant runtime, compiler, platform, performance, and resource constraints. Mark unknown support floors and limits as assumptions or open decisions rather than inventing them.
 
-Compare keeping the code with its caller, sharing a package within the existing release unit, and creating an independently versioned artifact. Pick the smallest boundary justified by coherent shared behavior, an ownership or visibility constraint, or independent distribution. A lone helper doesn't need its own version just because it can be reused. A library can have multiple packages without requiring multiple release units.
+Compare keeping the code with its caller, sharing a package within the existing release unit, and creating an independently versioned artifact. Pick the smallest boundary justified by coherent shared behavior, an ownership or visibility constraint, or independent distribution. A lone helper doesn't need its own version just because it can be reused. Exporting a helper from an existing package adds to its contract without creating a new release unit.
 
 ## 2. Define the supported surface
 
@@ -54,6 +54,6 @@ Convert the important contract decisions into checks: successful calls, actionab
 
 ## Present the design
 
-Give the recommendation and why a package boundary is justified, followed by the caller sketches, supported surface and behavior, compatibility and migration plan, and consumer checks. Include trade-offs and any open decision that blocks implementation. Scale the detail to the size of the contract.
+Explain whether a package boundary is needed and why, followed by the caller sketches, supported surface and behavior, compatibility and migration plan, and consumer checks. Include trade-offs and any open decision that blocks implementation. Scale the detail to the size of the contract.
 
 **Example:** Two plugin hosts in different repositories use a manifest parser. An independently versioned package fits because the hosts upgrade on different schedules. Both call `parseManifest(text)` and get a package-owned manifest or a stable parse-error category; neither needs the parser dependency's document type. The contract doesn't include loading files or reading environment variables. Check that each host can install the packaged candidate and parse a valid manifest, recover from malformed input, and continue using the previously released call shape.
