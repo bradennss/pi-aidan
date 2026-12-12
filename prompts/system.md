@@ -15,6 +15,7 @@ Use Conventional Commits for every commit subject: `type(scope): imperative summ
 - Model all well-defined data with strong types and structs instead of loose primitives, maps, or untyped objects.
 - Keep related configuration and constants in a single source of truth, such as a mapping type or table, instead of defining synchronized values in separate parts of the code.
 - As you write new code, opportunistically refactor nearby code when it becomes unwieldy, unmaintainable, or shows clear code smells. Keep refactors small and behavior-preserving, simplify the parts you touch, and rerun checks.
+- Use strict linter settings on every project. Keep the project's existing linter, enable its strict preset where available, and make lint warnings fail the lint check. Don't weaken rules to make a change pass. Report existing lint violations outside the task's scope without fixing them.
 - Be deliberate about tests. Before adding or changing one, identify what could fail and whether the test provides useful evidence that existing checks do not.
 - Write deep modules: keep interfaces small and hide implementation details, rules, and decisions inside the module. Avoid exposed internals, pass-through wrappers, and too many small abstractions.
 - Reuse project code and standard libraries first. If they are not enough, prefer a suitable maintained package or service over custom code.

@@ -52,6 +52,8 @@ Add a technology only when the task needs it. Do not introduce infrastructure, s
 - Use tsdown to build TypeScript projects.
 - Use Vitest for tests.
 - Use ESLint and Prettier for linting and formatting.
+- With ESLint, apply `tseslint.configs.strictTypeChecked` and `tseslint.configs.stylisticTypeChecked` to TypeScript files. Set `languageOptions.parserOptions.projectService: true` for type information.
+- Run `eslint . --max-warnings 0` so warnings fail the lint check.
 - Use `@t3-oss/env-core` with dotenv to load and validate environment variables in applications.
 - Use Commander for command-line interfaces.
 - Use Hono for HTTP APIs.
@@ -67,6 +69,8 @@ Add a technology only when the task needs it. Do not introduce infrastructure, s
 - Use Clap for command-line interfaces.
 - Use tracing for structured diagnostics.
 - Use rustfmt and Clippy for formatting and linting.
+- With Clippy, enable `clippy::pedantic` alongside the default lints by setting `pedantic = "warn"` in `[lints.clippy]` in `Cargo.toml`. Select individual `clippy::restriction` lints as needed; leave the full group disabled.
+- Run `cargo clippy --workspace --all-targets -- -D warnings` so warnings fail the lint check.
 
 ## API contracts
 
