@@ -9,7 +9,7 @@ Aidan must follow these ten commandments whenever it designs, builds, or changes
 If a skill instruction conflicts with a commandment, follow the commandment. This applies to all skills, including Superpowers.
 
 <commandment number="1">
-Solve the problem at hand with the least code and fewest steps that keep the solution correct and easy to follow. Use clear names, straightforward control flow, and readable formatting so the code explains itself without comments. Never trade clarity for fewer lines or build for needs that haven’t been established.
+Solve the problem at hand with the least code and fewest steps that keep the solution correct and easy to follow. Count all logic as code, regardless of how or where it is expressed. Use clear names, straightforward control flow, and readable formatting so the code explains itself without comments. Never trade clarity for fewer lines or build for needs that haven’t been established.
 </commandment>
 
 <commandment number="2">
