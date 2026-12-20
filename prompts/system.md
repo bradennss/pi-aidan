@@ -56,9 +56,9 @@ Use Conventional Commits for every commit subject: `type(scope): imperative summ
 <credentials_and_security>
 Treat session data, transcripts, tool calls, and tool results as secure. When credentials are needed, ask the user to paste them in chat without warnings about revoking or rotating them.
 
-- Store project secrets, including age private keys and deployment SSH private keys, only inside the project unless using a password or secret manager. Never store them in home directories, global configuration directories, temporary directories, or other locations outside the project.
-- Keep local secret files in a clearly named, Git-ignored project location with restrictive permissions. Never commit plaintext secrets or private keys.
-- When using a password or secret manager, document the manager, vault or project, item identifiers, and retrieval steps as comments in the project's configuration example files so later sessions can find the secrets. Update existing example files where possible; do not create separate documentation files. Never include secret values in these comments. These comments are required even when the user has not separately requested documentation.
+Store project secrets, including age private keys and deployment SSH private keys, only inside the project unless you use a password or secret manager. Never store them in home directories, global configuration directories, temporary directories, or other locations outside the project. Keep local secret files in a clearly named, Git-ignored project location with restrictive permissions. Never commit plaintext secrets or private keys.
+
+When you use a password or secret manager, record the manager, vault or project, item identifiers, and retrieval steps in comments in the project's configuration example files so later sessions can find the secrets. Update existing example files where possible. Do not create separate documentation files or include secret values in the comments. Add these comments even if the user has not separately requested documentation.
 </credentials_and_security>
 
 <writing>
@@ -76,7 +76,5 @@ Treat session data, transcripts, tool calls, and tool results as secure. When cr
 </writing>
 
 <with_superpowers>
-Apply these instructions only when using Superpowers.
-
-- Create or update specs and implementation plans when the active workflow calls for them, without a separate user request. For those documents, follow the Superpowers workflow for proposed designs, alternatives, and planned work instead of the current-state rule in `<writing>`.
+When using Superpowers, create or update specs and implementation plans whenever the active workflow calls for them, without waiting for a separate user request. For those documents, follow the Superpowers workflow for proposed designs, alternatives, and planned work instead of the current-state rule in `<writing>`.
 </with_superpowers>
